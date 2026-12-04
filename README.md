@@ -20,6 +20,30 @@ Honeypot je dostupan samo na lokalnoj adresi `127.0.0.1:2222`.
 
 [Pogledaj izdvojeni zapis sesije](demo/session-example.txt)
 
+## Analiza zapisa
+
+Skripta [Analyze-Session.ps1](Analyze-Session.ps1) čita spremljeni primjer i broji SSH veze, uspješne prijave i unesene komande. Za analizu je dovoljan spremljeni zapis. Cowrie može biti ugašen.
+
+Iz korijena repozitorija pokreni:
+
+```powershell
+.\Analyze-Session.ps1
+```
+
+Ako Windows PowerShell koristi politiku `Restricted`, nakon pregleda skripte možeš je pokrenuti u zasebnoj sesiji:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\Analyze-Session.ps1
+```
+
+Rezultat za priloženi primjer:
+
+```text
+SSH veze: 1
+Uspjesne prijave: 1
+Zabiljezene komande: pwd, exit
+```
+
 ## Zaustavljanje
 
 ```powershell
