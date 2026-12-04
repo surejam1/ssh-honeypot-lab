@@ -1,0 +1,5 @@
+﻿2026-12-04T22:24:10.053477Z [ssh,05471a90c5fd,172.17.0.1] New connection: 172.17.0.1:49526 (172.17.0.2:2222) [session: 05471a90c5fd]
+2026-12-04T22:25:30.404747Z [ssh,05471a90c5fd,172.17.0.1] login attempt [redacted] succeeded
+2026-12-04T22:27:27.443968Z [ssh,05471a90c5fd,172.17.0.1] CMD: pwd
+2026-12-04T22:27:29.312778Z [ssh,05471a90c5fd,172.17.0.1] CMD: exit
+2026-12-04T22:27:29.323324Z [ssh,05471a90c5fd,172.17.0.1] Connection lost after 199269 milliseconds
