@@ -1,51 +1,60 @@
-# SSH Honeypot Lab
+### 🌷 SSH Honeypot Lab
 
-Lokalna demonstracija kako Cowrie bilježi SSH veze, pokušaje prijave i komande u simuliranom Linux shellu.
+Mali lokalni lab za praćenje SSH sesije. Cowrie bilježi događaje, a PowerShell skripta ih pretvara u kratak sažetak.
 
-**Alati:** Cowrie · Docker Desktop · WSL 2 · OpenSSH
+`Cowrie` · `Docker` · `WSL 2` · `PowerShell`
 
-## Pokretanje
+**🎀 Rezultat demonstracije**
 
-```powershell
-docker run --rm -d --name ssh-honeypot -p 127.0.0.1:2222:2222 cowrie/cowrie
-```
+| SSH veze | Uspješne prijave | Zabilježene komande |
+| :---: | :---: | :---: |
+| 1 | 1 | `pwd`, `exit` |
 
-Honeypot je dostupan samo na lokalnoj adresi `127.0.0.1:2222`.
+Spajanje je izvedeno lokalno na `127.0.0.1:2222`. U simuliranom shellu komanda `pwd` vratila je `/root`, a `exit` je završio sesiju.
 
-## Demonstracija
+[🩷 Zapis sesije](demo/session-example.txt) · [🪻 Skripta za analizu](Analyze-Session.ps1)
 
-1. Otvorila sam lokalnu SSH vezu i prijavila se probnom lozinkom.
-2. U simuliranom shellu pokrenula sam `pwd`, koji je vratio `/root`, pa završila sesiju komandom `exit`.
-3. U Docker logu provjerila sam da je Cowrie zabilježio prijavu, obje komande i kraj sesije.
+**Kako nastaje sažetak**
 
-[Pogledaj izdvojeni zapis sesije](demo/session-example.txt)
+Cowrie zapiše SSH vezu i unesene komande. Skripta pročita spremljeni zapis, prebroji veze i uspješne prijave te prikaže komande redom kojim su unesene.
 
-## Analiza zapisa
+<details>
+<summary>Pokretanje i ponavljanje demonstracije</summary>
 
-Skripta [Analyze-Session.ps1](Analyze-Session.ps1) čita spremljeni primjer i broji SSH veze, uspješne prijave i unesene komande. Za analizu je dovoljan spremljeni zapis. Cowrie može biti ugašen.
+1. Pokreni lokalni Cowrie iz PowerShella:
 
-Iz korijena repozitorija pokreni:
+   ```powershell
+   docker run --rm -d --name ssh-honeypot -p 127.0.0.1:2222:2222 cowrie/cowrie
+   ```
 
-```powershell
-.\Analyze-Session.ps1
-```
+2. Otvori probnu SSH vezu i upiši izmišljenu lozinku ako je zatraži:
 
-Ako Windows PowerShell koristi politiku `Restricted`, nakon pregleda skripte možeš je pokrenuti u zasebnoj sesiji:
+   ```powershell
+   ssh -o PubkeyAuthentication=no -p 2222 root@127.0.0.1
+   ```
 
-```powershell
-powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\Analyze-Session.ps1
-```
+3. U simuliranom shellu pokreni `pwd` i `exit`. Po povratku u PowerShell pregledaj zapis:
 
-Rezultat za priloženi primjer:
+   ```powershell
+   docker logs --tail 40 ssh-honeypot
+   ```
 
-```text
-SSH veze: 1
-Uspjesne prijave: 1
-Zabiljezene komande: pwd, exit
-```
+4. Za sažetak priloženog zapisa, iz korijena repozitorija pokreni:
 
-## Zaustavljanje
+   ```powershell
+   .\Analyze-Session.ps1
+   ```
 
-```powershell
-docker stop ssh-honeypot
-```
+   Ako Windows PowerShell koristi politiku `Restricted`, nakon pregleda skripte možeš je pokrenuti u zasebnoj sesiji:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\Analyze-Session.ps1
+   ```
+
+5. Zaustavi kontejner kad završiš:
+
+   ```powershell
+   docker stop ssh-honeypot
+   ```
+
+</details>
